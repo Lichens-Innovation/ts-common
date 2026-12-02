@@ -37,29 +37,22 @@ export const getRjsfLabelColor = (options?: Record<string, unknown> | null): str
   return HEX_COLOR_PATTERN.test(trimmed) ? trimmed : undefined;
 };
 
-/**
- * The display modes a template can pick per field with `ui:options.display`, on top of the field's
- * usual widget: `buttons` and `chips` for a single choice, `chips` for a multiple choice, `counter`
- * for a number. Older apps and renderers ignore the option and keep the usual widget.
- */
+/** An unknown value is ignored, so older apps and renderers keep the usual widget. habit-hooks-disable non-essential-comment */
 export type RjsfDisplayOption = 'buttons' | 'chips' | 'counter';
 
-/**
- * Reads `ui:options.display` and keeps it only when the calling widget supports it.
- *
- * @param options - The `ui:options` object (e.g. WidgetProps.options).
- * @param allowed - The display modes this widget can draw.
- * @returns The display mode, or undefined when missing, unknown or not allowed (the usual widget).
- */
-export const getRjsfDisplayOption = <T extends RjsfDisplayOption>(
-  options: Record<string, unknown> | null | undefined,
-  allowed: readonly T[]
-): T | undefined => {
+export interface GetRjsfDisplayOptionArgs<T extends RjsfDisplayOption> {
+  options?: Record<string, unknown> | null;
+  allowed: readonly T[];
+}
+
+export const getRjsfDisplayOption = <T extends RjsfDisplayOption>({
+  options,
+  allowed,
+}: GetRjsfDisplayOptionArgs<T>): T | undefined => {
   const display = options?.display;
   return allowed.find((mode) => mode === display);
 };
 
-/** At most this many options draw as a row of buttons; a longer list keeps the dropdown. */
 export const RJSF_MAX_BUTTON_OPTIONS = 4;
 
 interface EnumOption {

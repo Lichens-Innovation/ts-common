@@ -6,5 +6,5 @@
     "duplicates": "warn"
   },
   "entry": ["src/*/*.index.ts"],
-  "ignoreDependencies": ["@semantic-release/github", "cross-env"]
+  "ignoreDependencies": ["@semantic-release/github", "cross-env", "lint-staged"]
 }

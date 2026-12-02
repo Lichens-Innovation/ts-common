@@ -7,6 +7,7 @@ import {
   formatTimeOnlyForDisplay,
   getFormLayoutCols,
   getRjsfDisplayLabel,
+  getRjsfDisplayOption,
   getRjsfLabelColor,
   getRjsfTextChangeValue,
   hasRjsfErrors,
@@ -104,6 +105,27 @@ describe('getRjsfLabelColor', () => {
   ])('returns $expected for $options', ({ options, expected }) => {
     // act
     const result = getRjsfLabelColor(options);
+
+    // assert
+    expect(result).toBe(expected);
+  });
+});
+
+describe('getRjsfDisplayOption', () => {
+  const SELECT_DISPLAYS = ['buttons', 'chips'] as const;
+
+  it.each([
+    { options: { display: 'buttons' }, expected: 'buttons' },
+    { options: { display: 'chips' }, expected: 'chips' },
+    { options: undefined, expected: undefined },
+    { options: null, expected: undefined },
+    { options: {}, expected: undefined },
+    { options: { display: 'counter' }, expected: undefined },
+    { options: { display: 'wheel' }, expected: undefined },
+    { options: { display: 3 }, expected: undefined },
+  ])('returns $expected for $options', ({ options, expected }) => {
+    // act
+    const result = getRjsfDisplayOption({ options, allowed: SELECT_DISPLAYS });
 
     // assert
     expect(result).toBe(expected);
