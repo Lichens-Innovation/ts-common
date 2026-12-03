@@ -1,3 +1,10 @@
+## [1.31.1](https://github.com/Lichens-Innovation/ts-common/compare/v1.31.0...v1.31.1) (2026-12-03)
+
+
+### Bug Fixes
+
+* **deps:** bump minor/patch deps and refresh vulnerable transitives ([#76](https://github.com/Lichens-Innovation/ts-common/issues/76)) ([7c4c968](https://github.com/Lichens-Innovation/ts-common/commit/7c4c968b0ad12350c522562119e3d8a9742ad8c4))
+
 # [1.31.0](https://github.com/Lichens-Innovation/ts-common/compare/v1.30.2...v1.31.0) (2026-12-03)
 
 
