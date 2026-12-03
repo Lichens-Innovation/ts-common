@@ -134,6 +134,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "security:check": "bunx cve-lite-cli@latest . --fail-on high --ratchet --verbose",
+    "security:check:all": "bunx cve-lite-cli@latest . --fail-on high --verbose --all",
     "habit:hooks": "coding-guide check --branch main",
     "habit:hooks:full": "coding-guide check",
     "habit:snoozed": "coding-guide snooze --list",
