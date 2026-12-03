@@ -1,3 +1,11 @@
+# [1.31.0](https://github.com/Lichens-Innovation/ts-common/compare/v1.30.2...v1.31.0) (2026-12-03)
+
+
+### Features
+
+* new rjsf ui options ([ddc877a](https://github.com/Lichens-Innovation/ts-common/commit/ddc877a308e44db45747b9f1687678263b8aad0f))
+* new rjsf widgets ui options ([bcb9e3f](https://github.com/Lichens-Innovation/ts-common/commit/bcb9e3fee702cbf9c4ef7504cbdf64e95d0a45f1))
+
 ## [1.30.2](https://github.com/Lichens-Innovation/ts-common/compare/v1.30.1...v1.30.2) (2026-11-23)
 
 
