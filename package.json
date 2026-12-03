@@ -108,7 +108,7 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+ssh://git@github.com/Lichens-Innovation/ts-common.git"
+    "url": "git+https://github.com/Lichens-Innovation/ts-common.git"
   },
   "author": "Lichens Innovation",
   "license": "MIT",
