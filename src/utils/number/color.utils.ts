@@ -1,3 +1,5 @@
+import { clampToRange } from './number.utils';
+
 export interface RgbColor {
   r: number;
   g: number;
@@ -50,6 +52,18 @@ export const rgbToString = (color: RgbColor): string => {
 
 export const rgbaToString = (color: RgbaColor): string => {
   return `rgba(${color.r}, ${color.g}, ${color.b}, ${color.a})`;
+};
+
+const HEX_RRGGBB_REGEX = /^#?[a-f\d]{6}$/i;
+
+/** habit-hooks-disable non-essential-comment
+ * `"#ff0000"` at `0.5` → `"rgba(255, 0, 0, 0.5)"`, alpha clamped to 0–1. Anything but a 6-digit hex
+ * (named color, 3-digit hex, `rgba()`) is returned untouched, so a raw style value can be passed.
+ */
+export const hexWithAlpha = (hex: string, alpha: number): string => {
+  if (!HEX_RRGGBB_REGEX.test(hex)) return hex;
+
+  return rgbaToString({ ...hexToRgb(hex), a: clampToRange({ value: alpha, min: 0, max: 1 }) });
 };
 
 export const getLuminance = (r: number, g: number, b: number): number => {

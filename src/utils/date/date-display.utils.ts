@@ -1,4 +1,4 @@
-import { format, isValid, parseISO } from 'date-fns';
+import { format, formatDistanceStrict, isValid, parseISO } from 'date-fns';
 import { enCA, frCA, type Locale } from 'date-fns/locale';
 import { isNullish } from '../runtime/types.utils';
 
@@ -79,3 +79,20 @@ export const formatDisplayTime = (value: DisplayDateInput, locale: DisplayLocale
  */
 export const formatDisplayDayMonthTime = (value: DisplayDateInput, locale: DisplayLocale): string =>
   formatWith(value, locale, (p) => `${p.dayMonth}, ${p.time}`);
+
+interface FormatRelativeTimestampArgs {
+  value: DisplayDateInput;
+  locale: DisplayLocale;
+  now?: Date;
+}
+
+/** habit-hooks-disable non-essential-comment
+ * `il y a 25 secondes` / `25 seconds ago`, or `dans …` / `in …` for a future moment;
+ * empty for a missing or unreadable value.
+ */
+export const formatRelativeTimestamp = ({ value, locale, now = new Date() }: FormatRelativeTimestampArgs): string => {
+  const date = toDate(value);
+  if (!date) return '';
+
+  return formatDistanceStrict(date, now, { addSuffix: true, locale: PATTERNS[locale].locale });
+};

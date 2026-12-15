@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { closeWebSocket, isWsClosable, isWsOpenOrConnecting } from './websocket.utils';
+import { closeWebSocket, detachWebSocketHandlers, isWsClosable, isWsOpenOrConnecting } from './websocket.utils';
 
 const createMockWebSocket = (readyState: number): WebSocket => {
   return {
@@ -88,5 +88,24 @@ describe('Tests suite for websocket utilities', () => {
       // assert
       expect(() => closeWebSocket(mockWs)).not.toThrow();
     });
+  });
+});
+
+describe('detachWebSocketHandlers', () => {
+  it('clears the four handlers', () => {
+    // arrange
+    const handlers = { onopen: vi.fn(), onmessage: vi.fn(), onerror: vi.fn(), onclose: vi.fn() };
+    const ws = { ...handlers } as unknown as WebSocket;
+    // act
+    detachWebSocketHandlers(ws);
+    // assert
+    expect(ws).toEqual({ onopen: null, onmessage: null, onerror: null, onclose: null });
+  });
+
+  it.each([null, undefined])('ignores %s', (ws) => {
+    // act
+    const detach = () => detachWebSocketHandlers(ws);
+    // assert
+    expect(detach).not.toThrow();
   });
 });

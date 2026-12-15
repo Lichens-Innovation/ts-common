@@ -5,6 +5,7 @@ import {
   extractBase64FromDataUri,
   formatDataUri,
   getBase64ApproxSize,
+  getUrlHost,
   hasScheme,
   isValidDataUri,
   SCHEME_PREFIXES,
@@ -140,5 +141,22 @@ describe('Tests suite for URI utilities', () => {
       // assert
       expect(result).toBe(expected);
     });
+  });
+});
+
+describe('getUrlHost', () => {
+  it.each`
+    url                                       | expected
+    ${'http://10.0.0.1/services/a.ion?b=get'} | ${'10.0.0.1'}
+    ${'http://192.168.43.100:8080/clip.mp4'}  | ${'192.168.43.100'}
+    ${'https://user:pass@camera.local/path'}  | ${'camera.local'}
+    ${'http://10.0.0.1?a=b'}                  | ${'10.0.0.1'}
+    ${'http://[::1]:8080/path'}               | ${'[::1]'}
+    ${'not a url'}                            | ${''}
+  `('returns "$expected" for "$url"', ({ url, expected }) => {
+    // act
+    const result = getUrlHost(url);
+    // assert
+    expect(result).toBe(expected);
   });
 });

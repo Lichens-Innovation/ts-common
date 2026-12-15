@@ -1,12 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import {
+  type DisplayDateInput,
+  type DisplayLocale,
   formatDisplayDate,
   formatDisplayDateTime,
   formatDisplayDayMonthTime,
   formatDisplayTime,
+  formatRelativeTimestamp,
   toDisplayLocale,
-  type DisplayDateInput,
-  type DisplayLocale,
 } from './date-display.utils';
 
 interface UnreadableCase {
@@ -115,4 +116,48 @@ describe('date display formatters', () => {
     // assert
     expect(result).toBe('');
   });
+});
+
+interface RelativeCase {
+  value: Date;
+  locale: DisplayLocale;
+  expected: string;
+}
+
+describe('formatRelativeTimestamp', () => {
+  const NOW = new Date(2026, 11, 14, 14, 32, 30);
+  const PAST = new Date(2026, 11, 14, 14, 32, 5);
+  const FUTURE = new Date(2026, 11, 14, 16, 32, 30);
+
+  it.each<RelativeCase>([
+    { value: PAST, locale: 'en', expected: '25 seconds ago' },
+    { value: PAST, locale: 'fr', expected: 'il y a 25 secondes' },
+    { value: FUTURE, locale: 'en', expected: 'in 2 hours' },
+    { value: FUTURE, locale: 'fr', expected: 'dans 2 heures' },
+  ])('formats $value in $locale as "$expected"', ({ value, locale, expected }) => {
+    // act
+    const result = formatRelativeTimestamp({ value, locale, now: NOW });
+
+    // assert
+    expect(result).toBe(expected);
+  });
+
+  it('compares to the current time by default', () => {
+    // act
+    const result = formatRelativeTimestamp({ value: Date.now() - 3 * 60 * 60 * 1000, locale: 'en' });
+
+    // assert
+    expect(result).toBe('3 hours ago');
+  });
+
+  it.each<UnreadableCase>([{ value: null }, { value: undefined }, { value: '' }, { value: 'nope' }])(
+    'returns an empty string for $value',
+    ({ value }) => {
+      // act
+      const result = formatRelativeTimestamp({ value, locale: 'fr', now: NOW });
+
+      // assert
+      expect(result).toBe('');
+    }
+  );
 });

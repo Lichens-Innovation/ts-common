@@ -65,3 +65,10 @@ export const formatDataUri = ({ mimeType, base64 }: FormatDataUriArgs): string =
 export const getBase64ApproxSize = (base64: string): number => {
   return Math.round((base64.length * 3) / 4);
 };
+
+const URL_HOST_REGEX = /^[a-z][a-z\d+.-]*:\/\/(?:[^@/?#]*@)?(\[[^\]]*\]|[^:/?#]*)/i;
+
+/** habit-hooks-disable non-essential-comment
+ * Host without credentials nor port, or an empty string when `url` is not absolute.
+ */
+export const getUrlHost = (url: string): string => URL_HOST_REGEX.exec(url)?.[1] ?? '';

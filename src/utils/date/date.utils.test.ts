@@ -3,6 +3,7 @@ import {
   dateAs_HHMMSS,
   dateAs_YYYYMMDD,
   dateAs_YYYYMMDD_HHMMSS,
+  dateToISOLikeButLocal,
   dateToNumberRange,
   formatUnixTimestamp,
   getCurrentUnixTimestamp,
@@ -238,5 +239,16 @@ describe('Tests suite for date utilities', () => {
       // assert
       expect(roundTripped).toEqual([start, end]);
     });
+  });
+});
+
+describe('dateToISOLikeButLocal', () => {
+  it('formats the local time without milliseconds nor offset', () => {
+    // arrange
+    const date = new Date(2024, 2, 5, 4, 30, 45, 123);
+    // act
+    const result = dateToISOLikeButLocal(date);
+    // assert
+    expect(result).toBe('2024-03-05T04:30:45');
   });
 });

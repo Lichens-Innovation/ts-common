@@ -18,6 +18,11 @@ export const dateAs_YYYYMMDD_HHMMSS = (value?: DateInput) => {
   return format(value, 'yyyy-MM-dd HH:mm:ss');
 };
 
+/** habit-hooks-disable non-essential-comment
+ * ISO-like local time without milliseconds nor offset: `2026-12-15T09:05:00`.
+ */
+export const dateToISOLikeButLocal = (date: Date): string => format(date, "yyyy-MM-dd'T'HH:mm:ss");
+
 export const nowAsTime = () => dateAs_HHMMSS(new Date());
 export const nowAsDate = () => dateAs_YYYYMMDD(new Date());
 export const nowAsDateTime = () => dateAs_YYYYMMDD_HHMMSS(new Date());
