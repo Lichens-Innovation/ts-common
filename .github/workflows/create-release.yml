@@ -36,10 +36,11 @@ jobs:
         with:
           bun-version-file: package.json
 
+      # semantic-release 26 requires Node >=26.13; CI stays on .nvmrc to verify engines.node
       - name: Setup Node.js
         uses: actions/setup-node@v7
         with:
-          node-version-file: .nvmrc
+          node-version: 26.15.0
 
       - name: Configure GitHub Packages auth
         run: echo "//npm.pkg.github.com/:_authToken=${{ secrets.GITHUB_TOKEN }}" >> ~/.npmrc
