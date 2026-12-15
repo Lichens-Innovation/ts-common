@@ -1,3 +1,9 @@
+# [1.32.0](https://github.com/Lichens-Innovation/ts-common/compare/v1.31.1...v1.32.0) (2026-12-15)
+
+### Features
+
+* add generic utilities gathered from Lichens projects ([#78](https://github.com/Lichens-Innovation/ts-common/issues/78)) ([d4dcd9b](https://github.com/Lichens-Innovation/ts-common/commit/d4dcd9b94d3344688fd86af9f36926741740cbc5))
+
 ## [1.31.1](https://github.com/Lichens-Innovation/ts-common/compare/v1.31.0...v1.31.1) (2026-12-03)
 
 
