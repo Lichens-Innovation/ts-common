@@ -5,6 +5,10 @@ import {
   isAlphanumeric,
   isBlank,
   isNotBlank,
+  isValidEmail,
+  isValidIpv4,
+  normalizeForSearch,
+  orDash,
   parseCommaSeparatedList,
   removeDiacriticalMarks,
   slugify,
@@ -250,5 +254,91 @@ describe('Tests suite for string utilities', () => {
       // assert
       expect(result).toEqual(expected);
     });
+  });
+});
+
+describe('normalizeForSearch', () => {
+  it.each`
+    value                 | expected
+    ${null}               | ${''}
+    ${undefined}          | ${''}
+    ${'   '}              | ${''}
+    ${'Déversement'}      | ${'deversement'}
+    ${'À côté'}           | ${'a cote'}
+    ${'Français'}         | ${'francais'}
+    ${'CŒUR'}             | ${'coeur'}
+    ${'Ex æquo'}          | ${'ex aequo'}
+    ${'e\u0301'}          | ${'e'}
+    ${'\u00e9'}           | ${'e'}
+    ${'  hello \t world'} | ${'hello world'}
+    ${'Pompe #3 (nord)'}  | ${'pompe #3 (nord)'}
+  `('folds "$value" to "$expected"', ({ value, expected }) => {
+    // act
+    const result = normalizeForSearch(value);
+    // assert
+    expect(result).toBe(expected);
+  });
+});
+
+describe('isValidEmail', () => {
+  it.each`
+    value                     | expected
+    ${'jean.dupont@acme.com'} | ${true}
+    ${'a+b@sub.acme.ca'}      | ${true}
+    ${'jean@acme'}            | ${false}
+    ${'jean dupont@acme.com'} | ${false}
+    ${'@acme.com'}            | ${false}
+    ${'a@b@acme.com'}         | ${false}
+    ${''}                     | ${false}
+    ${null}                   | ${false}
+  `('returns $expected for "$value"', ({ value, expected }) => {
+    // act
+    const result = isValidEmail(value);
+    // assert
+    expect(result).toBe(expected);
+  });
+});
+
+describe('isValidIpv4', () => {
+  it.each(['192.168.1.10', '0.0.0.0', '255.255.255.255', '10.0.0.1'])('accepts %s', (value) => {
+    // act
+    const result = isValidIpv4(value);
+    // assert
+    expect(result).toBe(true);
+  });
+
+  it.each([null, '', 'abc', '192.168.1', '192.168.1.256', '192.168.01.1', '1.2.3.4.5', ' 1.2.3.4', '1.2.3.-4'])(
+    'rejects %j',
+    (value) => {
+      // act
+      const result = isValidIpv4(value);
+      // assert
+      expect(result).toBe(false);
+    }
+  );
+});
+
+describe('orDash', () => {
+  it.each`
+    value        | expected
+    ${null}      | ${'-'}
+    ${undefined} | ${'-'}
+    ${''}        | ${'-'}
+    ${'  '}      | ${'-'}
+    ${0}         | ${'0'}
+    ${12.5}      | ${'12.5'}
+    ${'text'}    | ${'text'}
+  `('shows "$value" as "$expected"', ({ value, expected }) => {
+    // act
+    const result = orDash(value);
+    // assert
+    expect(result).toBe(expected);
+  });
+
+  it('uses the provided dash', () => {
+    // act
+    const result = orDash(null, '—');
+    // assert
+    expect(result).toBe('—');
   });
 });

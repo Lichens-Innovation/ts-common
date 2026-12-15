@@ -34,6 +34,7 @@ Table of content
 - [ts-common](#ts-common)
   - [Prerequisites](#prerequisites)
   - [Scripts](#scripts)
+  - [Core utilities](#core-utilities)
   - [Optional modules](#optional-modules)
     - [Excel (`@lichens-innovation/ts-common/excel`)](#excel-lichens-innovationts-commonexcel)
     - [CSV (`@lichens-innovation/ts-common/csv`)](#csv-lichens-innovationts-commoncsv)
@@ -90,6 +91,26 @@ Table of content
 | `commit-msg` | commitlint (Conventional Commits)                                                                                |
 
 The same checks run in CI on every pull request (`.github/workflows/ci.yml`), plus a commitlint check of the PR title (squash merges use it as the release commit message).
+
+## Core utilities
+
+Imported from `@lichens-innovation/ts-common`, without any extra dependency. Overview by folder of `src/utils`:
+
+| Folder    | Covers                                                                                                          |
+| --------- | --------------------------------------------------------------------------------------------------------------- |
+| `date`    | formatting, localized display and relative time, unix timestamps, .NET `TimeSpan`, periods in ms                |
+| `geo`     | distance between coordinates, representative point of a GeoJSON geometry, distance display                      |
+| `number`  | parsing and formatting (decimals, bytes, ratios ↔ percents), clamping, units, colors, charts, dimensions        |
+| `runtime` | type guards, errors, HTTP status, form values, structural equality, polling, timers, WebSocket                  |
+| `string`  | blank checks, search normalization, slug/case, filename and path parts, URI, media type, email/IPv4, JSON, HTML |
+
+```ts
+import { formatRelativeTimestamp, normalizeForSearch, parseDecimal } from '@lichens-innovation/ts-common';
+
+parseDecimal('2 600,5'); // 2600.5 (null when ambiguous)
+normalizeForSearch("Cœur d'ÉTÉ"); // "coeur d'ete"
+formatRelativeTimestamp({ value: lastSeenAt, locale: 'fr' }); // "il y a 25 secondes"
+```
 
 ## Optional modules
 

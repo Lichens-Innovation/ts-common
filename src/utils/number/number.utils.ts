@@ -85,3 +85,30 @@ export const getOrderOfMagnitudeExponent = (n?: number | null): number => {
   const integerPart = Math.floor(absValue);
   return Math.floor(Math.log10(integerPart));
 };
+
+interface ClampToRangeArgs {
+  value: number;
+  min: number;
+  max: number;
+}
+
+export const clampToRange = ({ value, min, max }: ClampToRangeArgs): number => Math.min(max, Math.max(min, value));
+
+const BYTE_UNITS = ['B', 'KB', 'MB', 'GB', 'TB'] as const;
+const BYTES_PER_UNIT_STEP = 1024;
+
+/** habit-hooks-disable non-essential-comment
+ * Binary steps, at most two decimals: `2_456_789` → `"2.34 MB"`; `fallback` for a missing or invalid size.
+ */
+export const formatBytes = (bytes?: number | null, fallback = ''): string => {
+  if (isNullish(bytes) || !Number.isFinite(bytes) || bytes < 0) return fallback;
+
+  let value = bytes < 1 ? 0 : bytes;
+  let unitIndex = 0;
+  while (toFixed(value, 2) >= BYTES_PER_UNIT_STEP && unitIndex < BYTE_UNITS.length - 1) {
+    value /= BYTES_PER_UNIT_STEP;
+    unitIndex++;
+  }
+
+  return `${toFixed(value, 2)} ${BYTE_UNITS[unitIndex]}`;
+};

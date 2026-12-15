@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
+  clampToRange,
+  formatBytes,
   formatCount,
   formatDuration,
   formatIntegerDisplay,
@@ -255,5 +257,53 @@ describe('Tests suite for number utilities', () => {
       expect(roundTripped1000000).toBe(1000000);
       expect(roundTripped999).toBe(999);
     });
+  });
+});
+
+describe('clampToRange', () => {
+  it.each`
+    value  | expected
+    ${-1}  | ${0}
+    ${0.4} | ${0.4}
+    ${2}   | ${1}
+  `('clamps $value to $expected within [0, 1]', ({ value, expected }) => {
+    // act
+    const result = clampToRange({ value, min: 0, max: 1 });
+    // assert
+    expect(result).toBe(expected);
+  });
+});
+
+describe('formatBytes', () => {
+  it.each`
+    bytes            | expected
+    ${0}             | ${'0 B'}
+    ${0.5}           | ${'0 B'}
+    ${1023}          | ${'1023 B'}
+    ${1024}          | ${'1 KB'}
+    ${1536}          | ${'1.5 KB'}
+    ${1024 ** 2 - 1} | ${'1 MB'}
+    ${2_456_789}     | ${'2.34 MB'}
+    ${1024 ** 3}     | ${'1 GB'}
+    ${1024 ** 5}     | ${'1024 TB'}
+  `('formats $bytes as $expected', ({ bytes, expected }) => {
+    // act
+    const result = formatBytes(bytes);
+    // assert
+    expect(result).toBe(expected);
+  });
+
+  it.each([null, undefined, -1, Number.NaN, Infinity])('returns the fallback for %s', (bytes) => {
+    // act
+    const result = formatBytes(bytes, '—');
+    // assert
+    expect(result).toBe('—');
+  });
+
+  it('falls back to an empty string by default', () => {
+    // act
+    const result = formatBytes(null);
+    // assert
+    expect(result).toBe('');
   });
 });

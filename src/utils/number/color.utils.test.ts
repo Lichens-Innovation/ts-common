@@ -6,6 +6,7 @@ import {
   getOpacityHexValue,
   hexToNormalizedRgb,
   hexToRgb,
+  hexWithAlpha,
   isLightColor,
   rgbaToHex,
   rgbaToHexWithAlpha,
@@ -308,5 +309,23 @@ describe('Tests suite for color utilities', () => {
       // assert
       expect(() => getColorForPercentage(1.1)).toThrow('Percentage must be between 0 and 1');
     });
+  });
+});
+
+describe('hexWithAlpha', () => {
+  it.each`
+    hex                   | alpha  | expected
+    ${'#ff0000'}          | ${0.5} | ${'rgba(255, 0, 0, 0.5)'}
+    ${'00FF7f'}           | ${1}   | ${'rgba(0, 255, 127, 1)'}
+    ${'#ff0000'}          | ${2}   | ${'rgba(255, 0, 0, 1)'}
+    ${'#ff0000'}          | ${-1}  | ${'rgba(255, 0, 0, 0)'}
+    ${'#f00'}             | ${0.5} | ${'#f00'}
+    ${'orange'}           | ${0.5} | ${'orange'}
+    ${'rgba(1, 2, 3, 1)'} | ${0.5} | ${'rgba(1, 2, 3, 1)'}
+  `('turns "$hex" at $alpha into "$expected"', ({ hex, alpha, expected }) => {
+    // act
+    const result = hexWithAlpha(hex, alpha);
+    // assert
+    expect(result).toBe(expected);
   });
 });

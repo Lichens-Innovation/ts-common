@@ -50,3 +50,11 @@ export interface CellStyle {
 export const rgbToArgb = (rgb: string): ArgbColor => {
   return { argb: `FF${rgb}` };
 };
+
+/** habit-hooks-disable non-essential-comment
+ * Thin border on the four sides; `rgb` is a hex string without `#`, as for `rgbToArgb`.
+ */
+export const createBorderAllSides = (rgb: string): CellBorder => {
+  const side: BorderSide = { style: 'thin', color: rgbToArgb(rgb) };
+  return { top: side, bottom: side, left: side, right: side };
+};

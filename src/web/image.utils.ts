@@ -1,4 +1,5 @@
 import { getErrorMessage } from '../utils/runtime/errors.utils';
+import { isNullish } from '../utils/runtime/types.utils';
 import { isBlank } from '../utils/string/string.utils';
 import { type Dimensions } from '../utils/number/dimensions.utils';
 
@@ -58,10 +59,10 @@ export const downscaleToJpegDataUrl = async ({
 
 export const hasRechartsElements = (svg: SVGSVGElement): boolean => {
   return (
-    svg.querySelector('g.recharts-layer') !== null ||
-    svg.querySelector('g.recharts-cartesian-axis') !== null ||
-    svg.querySelector('g.recharts-cartesian-grid') !== null ||
-    svg.querySelector('path.recharts-curve') !== null
+    !isNullish(svg.querySelector('g.recharts-layer')) ||
+    !isNullish(svg.querySelector('g.recharts-cartesian-axis')) ||
+    !isNullish(svg.querySelector('g.recharts-cartesian-grid')) ||
+    !isNullish(svg.querySelector('path.recharts-curve'))
   );
 };
 
